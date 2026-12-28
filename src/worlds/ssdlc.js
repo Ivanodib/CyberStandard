@@ -1,0 +1,84 @@
+// IEC 62443-4-1: il ciclo di sviluppo sicuro come linea ferroviaria ad anello
+import { THREE, C, at, box, grp, gsap } from '../kit.js';
+import { arcScene, P } from '../arc.js';
+import { card, ul, tip, ex, tbl } from '../html.js';
+
+const DEV = C.blue, SEC = C.orange, QA = C.violet, PS = C.red, PM = C.dark;
+
+// Portale di analisi sopra il binario, con insegna rivolta a chi guarda
+export const scan = (k, g, x, name, color) => { const s = at(k.scanner('', color), x, -0.2, 3.5, Math.PI / 2); s.children[3].visible = false; g.add(s, at(k.plate(name, { w: Math.max(1.3, name.length * 0.36), h: 0.62, bg: color, fg: '#fff', size: 0.52 }), x, 2.85, 4.8)); return s; };
+// Un difetto salta fuori dal carro e viene eliminato (c = contesto del motore, when = secondi dopo l'arrivo)
+export const bugOut = (c, tl, x, when, color = C.red, keep) => {
+  const b = c.k.bug(color, 1.5); b.position.set(x, 1.2, 3.5); b.scale.setScalar(0.001); b.visible = false; c.g.add(b); c.float(b); when += 1.9;
+  tl.set(b, { visible: true }, when).to(b.scale, { x: 1.5, y: 1.5, z: 1.5, duration: 0.4, ease: 'back.out(3)' }, when).to(b.position, { x: x + 0.5, z: 4.9, y: -0.2, duration: 0.55, ease: 'power1.in' }, when + 0.7);
+  if (!keep) tl.to(b.scale, { x: 2, y: 0.05, z: 2, duration: 0.15 }, when + 1.5).to(b.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.3 }, when + 2);
+  return b;
+};
+
+const stations = [
+  { name: 'SM · Governo', build(k, g) { P.meeting(k, g, { x: -1.4, z: -0.1, shirts: [PM, SEC, DEV, QA] }); g.add(at(k.board(['Ruoli e competenze', 'Ambiente sicuro', 'Chiavi private', 'Fornitori'], { color: C.teal }), 1.9, 0, -0.7, -0.15)); g.add(at(k.lock(C.gold, 1.2), 1.9, 0.1, 0.9)); } },
+  { name: 'SR · Requisiti', build(k, g) { g.add(at(k.board(['Spoofing', 'Tampering', 'Repudiation', 'Info disclosure', 'Denial of service', 'Elevation of privilege'], { w: 2.8, h: 1.9, color: SEC }), -1.3, 0, -0.9, 0.1)); P.team(k, g, { x: -1.3, z: 0.5, shirts: [SEC, DEV, PM], ry: Math.PI + 0.3 }); const d = at(k.desk({ screen: 'doc', shirt: SEC }), 1.9, 0, 0.2); g.add(d); } },
+  { name: 'SD · Progetto', build(k, g) { const layers = [[1.35, C.teal, 0.2], [1.02, C.yellow, 0.3], [0.7, C.orange, 0.42]]; const t = grp(); t.add(box(3, 0.15, 3, C.white)); layers.forEach(([r, c, o], i) => { const b = box(r * 2, r * 1.5, r * 2, k.own(gsapGlass(c, o)), 0, 0.15, 0, 0.1); b.castShadow = false; t.add(b); }); t.add(at(k.cabinet(C.steel), 0, 0.15, 0)); t.children.at(-1).scale.setScalar(0.42); at(t, 0, 0, -0.1); t.scale.setScalar(0.9); g.add(t); k.tick(q => (t.rotation.y = q * 0.25)); P.team(k, g, { x: -2.45, z: 0.3, n: 1, shirts: [DEV], pose: 'point', ry: 1.4 }); P.team(k, g, { x: 2.45, z: 0.3, n: 1, shirts: [SEC], pose: 'talk', ry: -1.4 }); } },
+  { name: 'SI · Codice', w: 8, build(k, g) { const desks = P.desks(k, g, { x: -0.9, n: 3, z: -0.1, shirt: DEV, gap: 1.95 }); g.add(at(k.person({ shirt: SEC, pose: 'point', seed: 4 }), 3.05, 0, 0.1, -0.3)); scan(k, g, -1.7, 'SAST', C.teal); scan(k, g, 1.7, 'SCA', C.violet); return { desks }; } },
+  { name: 'SVV · Test', w: 8, build(k, g) { P.desks(k, g, { x: -1.9, n: 2, z: -0.1, screen: 'log', shirt: QA, gap: 1.95 }); const h = at(k.desk({ screen: 'code', hood: '#2a2f36', shirt: '#2a2f36' }), 2.4, 0, -0.1); g.add(h); scan(k, g, -1.7, 'DAST', C.blue); scan(k, g, 1.7, 'PT', C.red); return { h }; } },
+  { name: 'Rilascio', build(k, g) { const s = at(k.shield(C.green, 1.5), 0, 1.6, -0.6); g.add(P.spin(k, s)); g.add(at(k.rack({ color: C.ink }), -2.2, 0, -0.4)); g.add(at(k.key(C.gold, 1.1), -2.5, 2.25, 0)); g.add(at(k.person({ shirt: PM, pose: 'point' }), 1.7, 0, 0.3, -0.5), at(k.person({ shirt: SEC, pose: 'stand' }), 2.7, 0, 0, -0.5)); g.add(at(k.crate(C.wood, 0.8), -0.9, 0, 0.9), at(k.crate(C.blue, 0.6), 0.1, 0, 1.1, 0.4)); } },
+  { name: 'DM · PSIRT', build(k, g) { P.desks(k, g, { x: -1.5, n: 2, z: 0, screen: 'alert', shirt: PS }); g.add(at(k.bell(), -1.5, 0, 1.4)); g.add(at(k.person({ shirt: '#2a2f36', hood: '#3d5a48', pose: 'talk' }), 2.6, 0, 0.5, -1.2)); const b = at(k.bug(C.red, 1.6), 1.6, 0, 0.9); g.add(b); g.add(at(k.magnifier(1.2), 1.6, 1.5, 0.9)); } },
+  { name: 'SUM · Patch', build(k, g) { g.add(at(k.cloud(C.white, 1.2), -1.6, 2, -0.5)); g.add(at(k.cabinet(C.steel, 'ACC'), 2, 0, -0.4), at(k.signal('green', 1.6), 3, 0, 0.6)); g.add(k.flow([[-1.2, 1.9, -0.4], [0.4, 2.3, 0], [2, 1.5, 0]], { color: C.green, n: 5, size: 0.14 })); g.add(at(k.desk({ screen: 'check', shirt: DEV }), -1.6, 0, 0.4)); } },
+];
+function gsapGlass(color, opacity) { return new THREE.MeshStandardMaterial({ color, transparent: true, opacity, roughness: 0.2, depthWrite: false }); }
+
+const steps = [
+  { st: 0, title: 'Pratica 1 · SM, Security Management', gate: true, gateId: 'G0', docs: ['Piano SDL', 'Matrice ruoli', 'Policy fornitori'],
+    html: card({ what: 'Prima di scrivere codice si decide <b>come</b> si lavora: processo, ruoli, competenze, protezione dell’ambiente di sviluppo.', who: 'Direzione, Product Security Manager, responsabili di sviluppo e qualità', docs: 'Piano SDL, matrice ruoli e competenze, policy per componenti di terzi, procedura di custodia delle chiavi', gate: '<b>G0</b>: ruoli assegnati, team formato, ambiente di sviluppo protetto', req: 'SM-1 … SM-13',
+      more: ul('<b>SM-4</b> competenze di sicurezza dimostrabili', '<b>SM-6</b> integrità dei file consegnati (firma, hash)', '<b>SM-7</b> ambiente di sviluppo protetto', '<b>SM-8</b> chiavi private custodite, meglio in un HSM', '<b>SM-9 e SM-10</b> componenti esterni e sviluppati su misura da terzi', '<b>SM-12</b> verifica che il processo sia stato seguito', '<b>SM-13</b> miglioramento continuo') }) },
+  { st: 1, title: 'Pratica 2 · SR, requisiti di sicurezza', gate: true, gateId: 'G1', docs: ['Contesto di sicurezza', 'Threat model', 'Requisiti sicurezza'],
+    html: card({ what: 'Il team di cybersecurity e gli sviluppatori si chiedono: dove sarà installato il prodotto, chi potrebbe attaccarlo e come?', who: 'Security architect, product owner, sviluppatori, tester', docs: 'Product security context, threat model con DFD e STRIDE, specifica dei requisiti di sicurezza con SL-C obiettivo', gate: '<b>G1</b>: ogni minaccia rilevante ha un requisito che la mitiga; requisiti rivisti e approvati (SR-5)', req: 'SR-1 … SR-5',
+      more: ex('Contesto: l’interlocking sta in un locale chiuso a chiave, su rete dedicata. Se questa ipotesi è falsa, l’analisi cambia. Per questo va scritta e comunicata al cliente.') }) },
+  { st: 2, title: 'Pratica 3 · SD, Secure by Design', gate: true, gateId: 'G2', docs: ['Architettura sicura', 'Difesa in profondità', 'Verbale di review'],
+    html: card({ what: 'L’architettura si costruisce a strati: se uno cede, il successivo regge. È la <b>difesa in profondità</b>.', who: 'Architetto software, security architect, revisori indipendenti dal progetto', docs: 'Documento di architettura sicura, elenco delle interfacce, mappa minaccia → misura, verbale di design review', gate: '<b>G2</b>: interfacce censite, superficie d’attacco ridotta, problemi della review chiusi o tracciati', req: 'SD-1 … SD-4',
+      more: ul('Minimo privilegio e minima funzionalità', 'Ogni confine di fiducia valida ciò che riceve', 'Niente sicurezza basata sul segreto del progetto', 'Tecnologie collaudate, crittografia standard') }) },
+  { st: 3, title: 'Pratica 4 · SI, gli sviluppatori scrivono codice', docs: ['Codice sorgente', 'Code review'],
+    html: card({ what: 'Gli sviluppatori (in blu) scrivono codice seguendo regole di codifica sicura. Un collega rivede ogni modifica prima che entri nel ramo principale.', who: 'Sviluppatori, revisori; la cybersecurity (in arancione) affianca e forma', docs: 'Codice, regole di codifica (es. MISRA C, CERT C), registro delle code review', req: 'SI-1 revisione dell’implementazione, SI-2 regole di codifica sicura',
+      more: ul('Vietate le funzioni pericolose, come <code>strcpy</code>', 'Nessuna password o chiave nel codice', 'La review verifica anche che i requisiti di sicurezza siano realizzati davvero') }) },
+  { st: 3, title: 'SAST e SCA: il codice passa ai raggi X', gate: true, gateId: 'G3', docs: ['Report SAST', 'Report SCA', 'SBOM'],
+    fx(tl, c) { bugOut(c, tl, -1.7, 0.6); bugOut(c, tl, 1.7, 2.2, C.violet); },
+    html: card({ what: 'A ogni build la pipeline CI/CD avvia due analisi automatiche. Quello che non va viene corretto subito, quando costa poco.', who: 'La cybersecurity configura strumenti e soglie; gli sviluppatori correggono', docs: 'Report SAST, report SCA, SBOM in formato SPDX o CycloneDX', gate: '<b>G3</b>: nessun difetto critico o alto aperto, SBOM generata, eccezioni motivate e approvate', req: 'SI-1 (l’analisi statica è richiesta dove esistono strumenti per il linguaggio), SM-9',
+      more: tbl(['Strumento', 'Che cosa guarda', 'Che cosa trova'], [['<b>SAST</b>', 'Il codice scritto da noi, da fermo', 'Buffer overflow, injection, crittografia debole'], ['<b>SCA</b>', 'Le librerie di altri', 'CVE note, licenze, versioni vecchie']]) }) },
+  { st: 4, title: 'Pratica 5 · SVV: DAST, fuzzing e prove', docs: ['Test requisiti', 'Report DAST', 'Report fuzzing'],
+    fx(tl, c) { bugOut(c, tl, -1.7, 1, C.yellow); },
+    html: card({ what: 'Ora il prodotto è acceso. I tester (in viola) verificano che le difese funzionino e provano a romperle.', who: 'Tester indipendenti dagli sviluppatori (SVV-5)', docs: 'Rapporto di test dei requisiti, test delle mitigazioni, report DAST, report di fuzzing e scansione', req: 'SVV-1, SVV-2, SVV-3, SVV-5',
+      more: tbl(['Prova', 'Domanda'], [['<b>SVV-1</b> requisiti', 'Ogni requisito di sicurezza funziona?'], ['<b>SVV-2</b> mitigazioni', 'Le contromisure del threat model reggono?'], ['<b>SVV-3</b> vulnerabilità', 'DAST, fuzzing, scansioni, carico: cosa cede?'], ['<b>SVV-4</b> penetration test', 'Un attaccante esperto fin dove arriva?']]) }) },
+  { st: 4, title: 'Penetration test: il gate resta rosso', gate: true, gateId: 'G4', fail: true, docs: ['Report PT: 1 critica'],
+    fx(tl, c) { bugOut(c, tl, 1.7, 0.6, C.red, true); tl.call(() => c.train.userData && gsap.fromTo(c.train.position, { x: -0.08 }, { x: 0, duration: 0.5, ease: 'elastic.out(3,.2)' }), null, 3); },
+    html: card({ what: 'Il penetration tester scopre che l’interfaccia di manutenzione accetta comandi senza autenticazione. Gravità critica: il convoglio <b>non passa</b>.', who: 'Penetration tester con forte indipendenza dallo sviluppo: altro reparto o società esterna', docs: 'Report di penetration test: prova, impatto, gravità CVSS, raccomandazione', gate: '<b>G4 non superato.</b> Serve la correzione, oppure un’accettazione del rischio formale firmata da chi ne ha l’autorità', req: 'SVV-4, SM-11',
+      more: tip('Un gate serve solo se può fermare il rilascio. Se passa sempre tutto, è un timbro.') }) },
+  { st: 3, back: true, title: 'Si torna indietro: causa e correzione', docs: ['Analisi causa', 'Fix e review'],
+    html: card({ what: 'Il problema torna agli sviluppatori. Si corregge la falla e si cerca la <b>causa radice</b>: perché il threat model non l’aveva prevista?', who: 'Sviluppatori con il security architect', docs: 'Analisi della causa radice, correzione rivista, threat model aggiornato, nuovo test di regressione', req: 'DM-3 valutazione, DM-4 trattamento, SM-13 miglioramento',
+      more: ul('Correggere: autenticazione obbligatoria sull’interfaccia', 'Cercare lo stesso errore altrove', 'Aggiornare threat model, requisiti e regole SAST', 'Aggiungere un test automatico perché non si ripeta') }) },
+  { st: 4, title: 'Nuova prova: gate G4 verde', gate: true, gateId: 'G4', docs: ['Re-test superato'],
+    fx(tl, c) { tl.call(() => c.burst(4, 1.7, 2.4, 3.5), null, 2.6); },
+    html: card({ what: 'Il penetration tester ripete l’attacco: bloccato. Solo ora il convoglio può proseguire.', who: 'Gli stessi tester, per confermare la correzione', docs: 'Rapporto di re-test, elenco dei problemi residui con motivazione', gate: '<b>G4</b>: nessuna vulnerabilità critica o alta aperta, tutte le prove tracciate ai requisiti', req: 'SVV-1 … SVV-5' }) },
+  { st: 5, title: 'Pratica 8 · SG e rilascio firmato', gate: true, gateId: 'G5', docs: ['Guida hardening', 'Release firmata', 'Verifica processo'],
+    html: card({ what: 'Prima della consegna si controlla che ogni fase abbia prodotto le sue evidenze. Il pacchetto è firmato con una chiave custodita in un HSM.', who: 'Product Security Manager, qualità, release manager', docs: 'Guide di sicurezza, pacchetto firmato con hash, SBOM di rilascio, verbale di verifica del processo', gate: '<b>G5</b>: tutti i problemi noti sono trattati (SM-11), il processo è stato seguito (SM-12), le guide sono pronte', req: 'SG-1 … SG-7, SM-6, SM-8, SM-11, SM-12',
+      more: '<p>Le guide spiegano al cliente:</p>' + ul('quali difese offre il prodotto (SG-1) e quali si aspetta dall’ambiente (SG-2)', 'come irrobustire la configurazione, cioè <i>hardening</i> (SG-3)', 'come usarlo, gestire gli account e dismetterlo in sicurezza (SG-4, 5, 6)') }) },
+  { st: 6, title: 'Pratica 6 · DM, il PSIRT ascolta', docs: ['Analisi impatto', 'Avviso sicurezza'],
+    html: card({ what: 'Il prodotto è in esercizio. Un ricercatore segnala una falla: il PSIRT la riceve, la valuta e coordina la risposta.', who: 'PSIRT, sviluppatori, ufficio legale, comunicazione', docs: 'Registro delle segnalazioni, analisi di impatto con CVSS, avviso di sicurezza ai clienti', req: 'DM-1 ricevere, DM-2 esaminare, DM-3 valutare, DM-4 trattare, DM-5 comunicare, DM-6 riesaminare',
+      more: tip('Con il CRA, se una vulnerabilità del prodotto è <b>attivamente sfruttata</b> scatta l’obbligo di segnalazione: preallarme entro 24 ore. Vale dall’11 settembre 2026.', 'Collegamento con il CRA') }) },
+  { st: 7, title: 'Pratica 7 · SUM, la patch arriva sul campo', gate: true, gateId: 'G6', docs: ['Patch qualificata', 'Note di rilascio'],
+    html: card({ what: 'L’aggiornamento è provato, documentato, firmato e consegnato. Poi l’anello ricomincia: ogni patch ripercorre le stesse stazioni.', who: 'Sviluppo, test, assistenza clienti', docs: 'Patch qualificata, documentazione dell’aggiornamento, compatibilità con patch di sistema operativo e librerie', gate: '<b>G6</b>: la patch risolve il problema, non ne introduce altri, è autentica e tempestiva', req: 'SUM-1 … SUM-5',
+      more: ex('In ferrovia una patch su un sistema vitale può richiedere nuove prove e una valutazione di safety secondo EN 50129. Intanto si proteggono i sistemi con misure compensative, come una regola firewall.') }) },
+];
+
+export default {
+  id: 'iec/4-1', parent: 'iec', title: '4-1 · Sviluppo sicuro (SSDLC)', short: '62443-4-1', color: '#17616b', accent: C.teal, time: '15 min',
+  summary: 'Un prodotto percorre l’anello del suo ciclo di vita. A ogni stazione si lavora, si consegnano documenti e un segnale decide se si può ripartire.',
+  html: `<p>La <b>IEC 62443-4-1:2018</b> dice come un produttore deve sviluppare prodotti industriali sicuri. Contiene <b>47 requisiti</b> divisi in <b>8 pratiche</b>.</p>
+  ${tbl(['Pratica', 'Nome', 'Requisiti'], [['1 · SM', 'Security management', '13'], ['2 · SR', 'Specification of security requirements', '5'], ['3 · SD', 'Secure by design', '4'], ['4 · SI', 'Secure implementation', '2'], ['5 · SVV', 'Security verification and validation testing', '5'], ['6 · DM', 'Management of security-related issues', '6'], ['7 · SUM', 'Security update management', '5'], ['8 · SG', 'Security guidelines', '7']])}
+  <h3>Chi è chi nella scena</h3><ul class="who"><li style="--c:${DEV}">Sviluppatori</li><li style="--c:${SEC}">Team cybersecurity</li><li style="--c:${QA}">Tester</li><li style="--c:${PS}">PSIRT</li><li style="--c:${PM}">Direzione e qualità</li></ul>
+  <h3>I livelli della 4-1 sono di maturità</h3><p>Qui non si parla di SL ma di <b>ML, Maturity Level</b>: misura il processo, non il prodotto.</p>
+  ${tbl(['ML', 'Nome', 'In pratica'], [['1', 'Initial', 'Si fa, ma in modo improvvisato e poco documentato'], ['2', 'Managed', 'Esiste una procedura scritta e personale formato'], ['3', 'Defined (Practiced)', 'La procedura è applicata davvero, con evidenze ripetibili'], ['4', 'Improving', 'Si misura e si migliora con indicatori']])}
+  ${tip('La norma non impone nomi come “SAST”, “DAST” o “gate G3”: chiede i risultati. Strumenti e gate di questa scena sono un modo tipico di soddisfarla.')}`,
+  steps, build: arcScene({ closed: true, stations, steps, accent: C.teal, slab: '#e8f0ee', train: C.orange,
+    center(k, root) { const g = at(grp(), 0, 0, 0); g.add(k.slab(4, 4, '#2b7d87')); const p = at(k.plate('IEC 62443-4-1', { w: 3.2, h: 0.8, bg: C.white, fg: '#17616b', sub: 'ogni patch ricomincia il giro' }), 0, 1.7, 0); g.add(p, cyl2(1.3)); k.tick(t => (p.rotation.y = Math.sin(t * 0.4) * 0.35)); root.add(g); } }),
+};
+function cyl2(h) { return box(0.14, h, 0.14, C.white, 0, 0.2, 0, 0.03); }

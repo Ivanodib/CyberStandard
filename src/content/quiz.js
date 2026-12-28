@@ -1,0 +1,23 @@
+// [area, domanda, [risposte], indice corretto, spiegazione]
+export const QUIZ = [
+  ['iec', 'Un prodotto dichiara SL-C 2, ma la zona richiede SL-T 3. Che cosa si fa?', ['Si abbassa l’SL-T a 2', 'Si aggiungono contromisure compensative o si cambia prodotto', 'Niente: SL-C e SL-T sono la stessa cosa'], 1, 'L’SL-T viene dal rischio e non si abbassa per comodità. Si compensa, oppure si sceglie un prodotto più capace.'],
+  ['iec', 'Che cosa misura un Maturity Level?', ['La robustezza tecnica del prodotto', 'La solidità del processo', 'La gravità di una vulnerabilità'], 1, 'ML riguarda i processi (4-1, 2-4, 2-1), SL la tecnica (3-3, 4-2).'],
+  ['iec', 'Quale parte descrive lo sviluppo sicuro del prodotto?', ['62443-3-3', '62443-2-4', '62443-4-1'], 2, 'La 4-1 definisce 8 pratiche per il ciclo di sviluppo del produttore.'],
+  ['iec', 'SAST e DAST: quale affermazione è corretta?', ['SAST analizza il codice fermo, DAST il programma in esecuzione', 'DAST analizza le librerie di terzi', 'Sono due nomi della stessa prova'], 0, 'Le librerie di terzi le controlla la SCA.'],
+  ['iec', 'Un sistema SIL 4 è protetto dagli hacker?', ['Sì, SIL 4 è il massimo', 'Non necessariamente: SIL riguarda la safety, non gli attacchi', 'Solo se è in Europa'], 1, 'SIL e SL rispondono a domande diverse.'],
+  ['iec', 'Che cos’è un condotto?', ['Il tubo dei cavi', 'Il canale di comunicazione tra zone, con le sue protezioni', 'Una zona con SL 0'], 1, 'Concentra la comunicazione in un punto controllabile.'],
+  ['iec', 'Quale FR riguarda la segmentazione della rete?', ['FR1 IAC', 'FR5 RDF', 'FR7 RA'], 1, 'FR5, Restricted Data Flow: zone, condotti e “nega tutto salvo eccezioni”.'],
+  ['iso', 'Quanti controlli ha l’Annex A della ISO 27001:2022?', ['114', '93', '51'], 1, '93 controlli in 4 temi. Erano 114 nel 2013; 51 sono gli SR della 62443-3-3.'],
+  ['iso', 'A che cosa serve la SoA?', ['A elencare gli incidenti', 'A dichiarare quali controlli si applicano e perché', 'A misurare l’RTO'], 1, 'Dichiarazione di Applicabilità: ogni esclusione va motivata.'],
+  ['iso', 'RPO di 15 minuti significa che…', ['si riparte in 15 minuti', 'si possono perdere al massimo gli ultimi 15 minuti di dati', 'il backup dura 15 minuti'], 1, 'RPO riguarda i dati persi, RTO il tempo di ripartenza.'],
+  ['iso', 'Ci si può certificare ISO 27002?', ['Sì', 'No, è una guida', 'Solo gli enti pubblici'], 1, 'Certificabile è la ISO/IEC 27001.'],
+  ['iso', 'Un computer è infetto. Prima mossa?', ['Formattarlo', 'Scollegarlo dalla rete senza spegnerlo', 'Ignorare se funziona ancora'], 1, 'Si contiene il danno e si conservano le prove in memoria.'],
+  ['cra', 'Da quando vale l’obbligo di segnalazione del CRA?', ['11 settembre 2026', '11 dicembre 2027', '25 maggio 2018'], 0, 'La piena applicazione arriva l’11 dicembre 2027.'],
+  ['cra', 'Vulnerabilità attivamente sfruttata: entro quando il preallarme?', ['24 ore', '72 ore', '14 giorni'], 0, '24 ore preallarme, 72 ore notifica, relazione finale 14 giorni dopo la disponibilità della correzione.'],
+  ['cra', 'Un firewall è un prodotto…', ['predefinito', 'importante di classe II', 'critico'], 1, 'Firewall, IDS e IPS sono nell’Allegato III, classe II.'],
+  ['gdpr', 'Chi è il “responsabile del trattamento”?', ['Il capo dell’ufficio privacy', 'Chi tratta i dati per conto del titolare', 'Il Garante'], 1, 'È il processor: di solito un fornitore esterno.'],
+  ['gdpr', 'Entro quando si notifica un data breach al Garante?', ['24 ore', '72 ore', '30 giorni'], 1, '72 ore dalla conoscenza, salvo che il rischio per le persone sia improbabile.'],
+  ['gdpr', 'Quando serve la DPIA?', ['Sempre', 'Quando il trattamento può presentare un rischio elevato', 'Solo dopo un incidente'], 1, 'E va fatta prima di iniziare il trattamento.'],
+  ['risk', 'Il primo passo della 62443-3-2 è…', ['assegnare l’SL-T', 'definire il sistema in esame (SuC)', 'comprare un firewall'], 1, 'ZCR 1: senza un confine non si può analizzare nulla.'],
+  ['risk', 'Il rischio residuo resta sopra la soglia. Che cosa si fa?', ['Si cambia la soglia', 'Si aggiungono misure o lo accetta formalmente chi ne ha l’autorità', 'Lo si toglie dal registro'], 1, 'L’accettazione dev’essere scritta, motivata e riesaminata.'],
+];
