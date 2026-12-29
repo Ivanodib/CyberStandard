@@ -20,7 +20,7 @@ const PARTS = [
     ['2-4', 'Fornitori di servizi', '2023 · Ed. 2', 'Requisiti per integratori e manutentori: per esempio come si collegano da remoto. Usa i Maturity Level.']] },
   { row: 'Sistema', color: C.violet, y: 1, items: [
     ['3-1', 'Tecnologie', 'TR 2009', 'Panoramica delle tecnologie di sicurezza per l’IACS.'],
-    ['3-2', 'Valutazione del rischio', '2020', 'Dal sistema in esame (SuC) a zone, condotti e SL-T. Sette passi, da ZCR 1 a ZCR 7.', 'risk'],
+    ['3-2', 'Valutazione del rischio', '2020', 'Dal sistema in esame (SuC) a zone, condotti e SL-T. Sette passi, da ZCR 1 a ZCR 7.', 'risk/impianto'],
     ['3-3', 'Requisiti di sistema', '2013', '51 requisiti di sistema organizzati in 7 FR, con rafforzamenti per ogni SL.', 'iec/3-3']] },
   { row: 'Componente', color: C.teal, y: 0, items: [
     ['4-1', 'Sviluppo sicuro', '2018', '47 requisiti in 8 pratiche per il ciclo di sviluppo del produttore.', 'iec/4-1'],

@@ -102,6 +102,10 @@ select,input[type=search]{width:100%;min-height:48px;font:inherit;padding:0 14px
 .gr .hi{background:#f3a39c}.gr .md{background:#fbdf94}.gr .lo{background:#a5dcbb}.gr b{font-size:13px;line-height:1;padding:4px 4px;border-radius:5px;background:#fff;color:var(--ink)}.gr b.on{background:var(--ink);color:#fff}
 .pill{font-style:normal;font-weight:700;display:inline-block;min-width:34px;text-align:center;border-radius:7px;padding:2px 7px}
 
+.seg.top{margin:0 0 18px}.sc{padding-left:26px;font-size:15.5px}.sc li::marker{font-weight:700;color:var(--ink)}
+.lv{padding:10px 0;border-top:1px solid var(--line)}.lv p{margin:0}.lv p span{color:var(--mut);font-size:15px}.lvb{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}.lvb button{min-height:44px;border-radius:9px;background:var(--soft);font-weight:700}.lvb button:hover{background:var(--line)}.lvb button[aria-pressed=true]{background:var(--ink);color:#fff}
+#rb-out{position:sticky;top:-26px;z-index:2;background:var(--paper);padding:6px 0}#rb-out .score{margin:0}.seg button:disabled{color:var(--mut);cursor:default}
+
 /* Finestre */
 dialog{width:min(760px,calc(100vw - 24px));max-height:min(86dvh,860px);padding:0;border:0;border-radius:18px;color:var(--ink);box-shadow:0 20px 60px #0006;overflow:hidden}
 dialog[open]{display:flex;animation:pop .28s cubic-bezier(.2,1.2,.4,1)}dialog::backdrop{background:#10171ccc}

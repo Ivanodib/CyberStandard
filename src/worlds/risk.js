@@ -13,14 +13,17 @@ export const SCEN = [
   { id: 'R6', t: 'Accesso fisico all’armadio di linea', z: 'Z3', from: 'track', to: 'cab', who: 'Ladro di rame, vandalo, attaccante', vuln: 'Serratura semplice, porta di rete attiva', eff: 'Ingresso nella rete di linea', l: 4, i: 3, m: ['Sensore di apertura e serratura robusta', 'Autenticazione dei dispositivi in rete', 'Segmentazione per tratta'], l2: 2, i2: 3, fr: 'FR1, FR5, FR6' },
   { id: 'R7', t: 'Credenziali di teleassistenza rubate', z: 'Z4', from: 'off', to: 'van', who: 'Criminalità organizzata', vuln: 'VPN con sola password, account condiviso', eff: 'Controllo della rete di manutenzione, passaggio alle altre zone', l: 4, i: 5, m: ['MFA e account personali', 'Accesso su richiesta, a tempo e registrato', 'Passaggio obbligato in DMZ'], l2: 2, i2: 4, fr: 'FR1, FR2, FR5' },
 ];
-const col = v => v > 12 ? 'hi' : v > 6 ? 'md' : 'lo', nm = v => v > 12 ? 'Inaccettabile' : v > 6 ? 'Da trattare' : 'Accettabile';
-const CSSC = { hi: C.red, md: C.yellow, lo: C.green };
+export const col = v => v > 12 ? 'hi' : v > 6 ? 'md' : 'lo', nm = v => v > 12 ? 'Inaccettabile' : v > 6 ? 'Da trattare' : 'Accettabile';
 
-function matrix(after, sel) {
+// Matrice 5 × 5 con i segnaposto [{ id, l, i }]
+export function grid(pins, sel) {
   let h = '<div class="mx" role="img" aria-label="Matrice 5 per 5: probabilità in orizzontale, impatto in verticale"><span class="ay">Impatto</span><div class="gr">';
-  for (let i = 5; i > 0; i--) for (let l = 1; l < 6; l++) { const pins = SCEN.filter(s => (after ? s.l2 : s.l) === l && (after ? s.i2 : s.i) === i); h += `<div class="c ${col(l * i)}"><small>${l * i}</small>${pins.map(p => `<b class="${p.id === sel ? 'on' : ''}">${p.id}</b>`).join('')}</div>`; }
+  for (let i = 5; i > 0; i--) for (let l = 1; l < 6; l++) { h += `<div class="c ${col(l * i)}"><small>${l * i}</small>${pins.filter(p => p.l === l && p.i === i).map(p => `<b class="${p.id === sel ? 'on' : ''}">${p.id}</b>`).join('')}</div>`; }
   return h + '</div><span class="ax">Probabilità</span></div>';
 }
+const matrix = (after, sel) => grid(SCEN.map(s => ({ id: s.id, l: after ? s.l2 : s.l, i: after ? s.i2 : s.i })), sel);
+// Selettore in cima ai due scenari
+export const pick = id => `<div class="seg top" role="group" aria-label="Scenario">${[['risk/impianto', '1 · Impianto ferroviario'], ['risk/costruire', '2 · Da zero']].map(([r, t]) => `<button type="button" data-go="${r}" aria-pressed="${r === id}">${t}</button>`).join('')}</div>`;
 // Componente interattivo: scenario + prima/dopo
 function lab(el, api, { after = false } = {}) {
   const box = el.querySelector('#risk-lab'); let sel = 0, aft = after;
@@ -58,8 +61,8 @@ const steps = [
   { title: 'ZCR 7 · Approvare e mantenere', view: ALL, html: card({ what: 'Il gestore (asset owner) approva i risultati. L’analisi resta viva: si rivede quando cambiano minacce, architettura o prodotti.', who: 'Asset owner, con produttore e integratore', docs: 'Approvazione formale, piano di riesame', more: '<h3>Security e safety si parlano</h3>' + tbl(['Safety', 'Security'], [['EN 50126, EN 50129, EN 50716', 'IEC 62443, CLC/TS 50701'], ['Guasti ed errori', 'Attacchi intenzionali'], ['SIL 1-4', 'SL 1-4'], ['Cambia di rado', 'Cambia ogni settimana']]) + '<p>Regola pratica: una misura di security non deve compromettere una funzione di safety. Per questo i due gruppi riesaminano insieme ogni modifica.</p>' }) },
 ];
 
-export default [{
-  id: 'risk', parent: '', title: 'Risk assessment ferroviario', short: 'Risk assessment', color: '#3f6d3c', accent: C.green, time: '20 min',
+export default {
+  id: 'risk/impianto', parent: 'risk', title: 'Risk assessment di un impianto ferroviario', short: 'Impianto', color: '#3f6d3c', accent: C.green, time: '20 min', top: pick('risk/impianto'),
   summary: 'Un’azienda fittizia produce sistemi di segnalamento. Seguiamo passo per passo la valutazione del rischio di un suo impianto, secondo la IEC 62443-3-2.',
   html: `<p>Il plastico mostra tutto l’impianto: gli uffici del produttore, il posto centrale, gli apparati vitali, la linea e la squadra di manutenzione.</p>
   <h3>I passi della 62443-3-2</h3>${tbl(['Passo', 'Domanda'], [['ZCR 1', 'Che cosa stiamo analizzando?'], ['ZCR 2', 'Qual è il danno peggiore?'], ['ZCR 3', 'Come lo dividiamo?'], ['ZCR 4', 'Il rischio è tollerabile?'], ['ZCR 5', 'Nel dettaglio: minacce, SL-T, misure'], ['ZCR 6', 'L’abbiamo scritto?'], ['ZCR 7', 'Chi lo approva?']])}
@@ -117,4 +120,4 @@ export default [{
       } };
     show({}); return api;
   },
-}];
+};

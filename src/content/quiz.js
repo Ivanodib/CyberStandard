@@ -20,4 +20,7 @@ export const QUIZ = [
   ['gdpr', 'Quando serve la DPIA?', ['Sempre', 'Quando il trattamento può presentare un rischio elevato', 'Solo dopo un incidente'], 1, 'E va fatta prima di iniziare il trattamento.'],
   ['risk', 'Il primo passo della 62443-3-2 è…', ['assegnare l’SL-T', 'definire il sistema in esame (SuC)', 'comprare un firewall'], 1, 'ZCR 1: senza un confine non si può analizzare nulla.'],
   ['risk', 'Il rischio residuo resta sopra la soglia. Che cosa si fa?', ['Si cambia la soglia', 'Si aggiungono misure o lo accetta formalmente chi ne ha l’autorità', 'Lo si toglie dal registro'], 1, 'L’accettazione dev’essere scritta, motivata e riesaminata.'],
+  ["risk", "Nel metodo dello scenario “Da zero”, perché per l’impatto si prende il voto più alto e non la media?", ["Perché è più veloce", "Perché un danno gravissimo non deve sparire tra danni lievi", "Perché lo impone la ISO 27005"], 1, "La ISO 27005 non impone una formula: è una scelta del metodo, da motivare e scrivere."],
+  ["risk", "Attivi l’MFA sulla VPN. Quale voto si abbassa?", ["La facilità dell’attacco", "L’impatto economico", "La storia degli incidenti"], 0, "L’attacco diventa più difficile, ma se riesce il danno è lo stesso."],
+  ["risk", "Quando si decide la soglia di accettazione?", ["Dopo aver visto i punteggi", "Prima di calcolare i rischi", "Durante l’audit"], 1, "Decisa dopo, sarebbe facile adattarla ai risultati."],
 ];

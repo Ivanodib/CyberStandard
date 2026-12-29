@@ -2,7 +2,7 @@
 
 [English](README.md) | Italiano
 
-Plastico 3D interattivo per studiare ISO/IEC 27001, IEC 62443, CRA e GDPR, con un risk assessment completo di un impianto di segnalamento ferroviario.
+Plastico 3D interattivo per studiare ISO/IEC 27001, IEC 62443, CRA e GDPR, con due risk assessment guidati: uno completo su un impianto di segnalamento ferroviario e uno costruito da zero, passo per passo.
 
 ## Aprirlo
 
@@ -21,6 +21,7 @@ Plastico 3D interattivo per studiare ISO/IEC 27001, IEC 62443, CRA e GDPR, con u
 | `src/worlds/iso.js` | ISO 27001 e i suoi processi |
 | `src/worlds/eu.js` | CRA e GDPR |
 | `src/worlds/risk.js` | Risk assessment ferroviario: scenari e punteggi in `SCEN` |
+| `src/worlds/riskbuild.js` | Scelta dello scenario e risk assessment da zero: scale in `PF` e `IF`, rischi di esempio in `RISKS` |
 | `src/content/stories.js` | Spiegazione, esempio ed errore tipico di ogni passo; racconto degli scenari R1-R7 |
 | `src/content/details.js` | Spiegazione ed esempio degli oggetti cliccabili e dei 93 controlli dell'Annex A |
 | `src/content/glossary.js` | Acronimi |

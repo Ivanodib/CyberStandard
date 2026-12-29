@@ -2,7 +2,7 @@
 
 English | [Italiano](README.it.md)
 
-An interactive 3D model world for learning cybersecurity standards and regulations: **ISO/IEC 27001**, **IEC 62443**, the **Cyber Resilience Act (CRA)** and the **GDPR**, plus a complete sample risk assessment for a railway signalling system.
+An interactive 3D model world for learning cybersecurity standards and regulations: **ISO/IEC 27001**, **IEC 62443**, the **Cyber Resilience Act (CRA)** and the **GDPR**, plus two guided risk assessments, one of them for a railway signalling system.
 
 **Open the app: https://ivanodib.github.io/CyberStandard/**
 
@@ -13,7 +13,7 @@ Nothing to install. You need a browser with WebGL. The app itself is in Italian.
 - **ISO/IEC 27001:** the PDCA cycle, nine animated processes (risk, incidents, vulnerabilities, business continuity, SSDLC, access, suppliers, change, audit) and all 93 Annex A controls.
 - **IEC 62443:** the whole series, with a focus on 4-1 (secure development lifecycle) and 3-3 (zones, conduits and security levels).
 - **CRA and GDPR:** product classes, obligations, deadlines, data protection principles and breach notification.
-- **Railway risk assessment:** seven attack scenarios, before and after countermeasures.
+- **Risk assessment, two scenarios:** a complete railway system analysis with seven attacks, before and after countermeasures, and a step-by-step guide that builds an assessment from scratch, shows the evidence behind every score and ends with an interactive calculator.
 - **Study aids:** a plain-language explanation and a practical example for every step, a searchable list of acronyms and a quiz.
 
 ## Use it offline
@@ -45,6 +45,7 @@ Built with [Three.js](https://threejs.org/), [GSAP](https://gsap.com/) and [Vite
 | `src/worlds/iso.js` | ISO 27001 and its processes |
 | `src/worlds/eu.js` | CRA and GDPR |
 | `src/worlds/risk.js` | Railway risk assessment: scenarios and scores in `SCEN` |
+| `src/worlds/riskbuild.js` | Scenario picker and risk assessment from scratch: scales in `PF` and `IF`, sample risks in `RISKS` |
 | `src/content/stories.js` | Explanation, example and typical mistake for each step |
 | `src/content/details.js` | Explanation and example for clickable objects and Annex A controls |
 | `src/content/glossary.js` | Acronyms |

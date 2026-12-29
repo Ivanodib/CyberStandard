@@ -63,7 +63,7 @@ export function arcScene(cfg) {
     const ctx = { float: o => floats.push(o), k, S, root, train, U, sig, R, Rs, curve, burst: (st, x = 0, y = 2.2, z = 0.6, c) => k.burst(S[st].props, x, y, z, c) };
 
     const api = {
-      root, kit: k,
+      root, kit: k, S,
       view: cfg.view || (closed ? { t: [0, 0, 0.5], r: Rs + 4.4, az: 0, el: 44 } : { t: [0, 0.6, -Rs * 0.42], r: Rs + 3.2, az: 0, el: 36 }),
       steps: steps.map(s => ({ ...s, view: s.view || S[s.st].view })),
       overview() {

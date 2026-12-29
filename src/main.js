@@ -17,9 +17,10 @@ import iec from './worlds/iec.js';
 import iso from './worlds/iso.js';
 import eu from './worlds/eu.js';
 import risk from './worlds/risk.js';
+import { home as riskHome, build as riskBuild } from './worlds/riskbuild.js';
 
 const $ = s => document.querySelector(s);
-const ROUTES = [...hub, ...iso, ...iec, ...eu, ...risk], RMAP = new Map(ROUTES.map(r => [r.id, r]));
+const ROUTES = [...hub, ...iso, ...iec, ...eu, riskHome, risk, riskBuild], RMAP = new Map(ROUTES.map(r => [r.id, r]));
 const WORLDS = ['iso', 'iec', 'cra', 'gdpr', 'risk'];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -55,11 +56,11 @@ function linkAcronyms(root) {
 function fill(html) { const s = $('#scroll'); s.innerHTML = html; linkAcronyms(s); s.scrollTop = 0; hidePop(); }
 function childList(r) {
   const ch = ROUTES.filter(x => x.parent === r.id && r.id); if (!ch.length) return '';
-  return `<h3>Scene da esplorare</h3><div class="links">${ch.map(c => `<button type="button" class="lk" data-go="${c.id}"><b>${c.title}</b><span>${seen[c.id] ? 'Vista' : c.time}</span></button>`).join('')}</div>`;
+  return `<h3>${r.kids || 'Scene da esplorare'}</h3><div class="links">${ch.map(c => `<button type="button" class="lk" data-go="${c.id}"><b>${c.title}</b><span>${seen[c.id] ? 'Vista' : c.time}</span></button>`).join('')}</div>`;
 }
 function renderIntro() {
   const r = route, pat = r.id === '';
-  fill(`<h1>${r.title}</h1><p class="sum">${r.summary}</p>${r.steps ? `<button type="button" class="cta" data-step="0">Inizia il percorso <span>${r.steps.length} passi</span></button>` : ''}${r.id && !r.steps ? childList(r) : ''}${r.html}${r.id && r.steps ? childList(r) : ''}${next(r)}`);
+  fill(`${r.top || ''}<h1>${r.title}</h1><p class="sum">${r.summary}</p>${r.steps ? `<button type="button" class="cta" data-step="0">Inizia il percorso <span>${r.steps.length} passi</span></button>` : ''}${r.id && !r.steps ? childList(r) : ''}${r.html}${r.id && r.steps ? childList(r) : ''}${next(r)}`);
   if (pat) $('#path').innerHTML = `<h3>Il percorso di studio</h3><div class="links">${WORLDS.map(w => { const x = RMAP.get(w), [a, b] = done(w); return `<button type="button" class="lk w" style="--w:${x.color}" data-go="${w}"><b>${x.title}</b><span>${a ? `${a} di ${b}` : `${b} ${b > 1 ? 'scene' : 'scena'}`}</span><i style="width:${a / b * 100}%"></i></button>`; }).join('')}</div>`;
 }
 function next(r) { if (!r.id) return ''; const i = ROUTES.indexOf(r), n = ROUTES[i + 1]; return n ? `<div class="after"><button type="button" class="lk" data-go="${n.id}"><b>Prossima scena: ${n.title}</b><span>${n.time}</span></button></div>` : ''; }
