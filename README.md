@@ -6,6 +6,7 @@ Plastico 3D interattivo per studiare ISO/IEC 27001, IEC 62443, CRA e GDPR, con u
 
 - **Online:** https://ivanodib.github.io/cybersecurity-3d/
 - **Senza installare nulla:** doppio clic su `dist/index.html`. È un file unico, funziona anche senza Internet e si può inviare così com'è.
+- **Attenzione:** `index.html` nella cartella principale è il sorgente. Senza Vite passa da solo a `dist/index.html`.
 - **In sviluppo:** `npm install`, poi `npm run dev`.
 - **Dopo una modifica:** `npm run build` rigenera `dist/index.html`.
 
