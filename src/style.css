@@ -107,7 +107,7 @@ select,input[type=search]{width:100%;min-height:48px;font:inherit;padding:0 14px
 #rb-out{position:sticky;top:-26px;z-index:2;background:var(--paper);padding:6px 0}#rb-out .score{margin:0}.seg button:disabled{color:var(--mut);cursor:default}
 
 /* Registro dei rischi in stile foglio di calcolo */
-.xt{display:flex;gap:2px;border-bottom:3px solid #187f48}.xt button{min-height:44px;padding:0 13px;font-weight:600;border-radius:9px 9px 0 0}.xt button:hover{background:var(--soft)}.xt button[aria-pressed=true]{background:#187f48;color:#fff}
+.xt{display:flex;gap:2px;overflow-x:auto;border-bottom:3px solid #187f48}.xt button{min-height:44px;flex:none;padding:0 11px;font-weight:600;border-radius:9px 9px 0 0}.xt button:hover:not(:disabled){background:var(--soft)}.xt button:disabled{color:#8b9499;cursor:default}.xt button[aria-pressed=true]{background:#187f48;color:#fff}
 .xi{margin:9px 0}.xg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.xg button{min-height:36px;padding:0 11px;border-radius:8px;background:var(--g);font-weight:600;font-size:15px}.xg button:hover{filter:brightness(.94)}
 .xf{display:flex;border:1px solid #aeb6b9;border-bottom:0;font-size:14.5px}.xn{flex:none;width:48px;padding:7px 0;text-align:center;border-right:1px solid #aeb6b9}.xv{padding:7px 10px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;overflow-wrap:anywhere;min-height:34px}
 .xw{position:relative;overflow:auto;border:1px solid #aeb6b9;scroll-padding:28px 8px 8px 84px;overscroll-behavior-x:contain}
@@ -115,7 +115,7 @@ select,input[type=search]{width:100%;min-height:48px;font:inherit;padding:0 14px
 .xw th{background:#e9eceb;border:0;border-right:1px solid #c5cbcc;border-bottom:1px solid #c5cbcc;padding:3px 0;text-align:center;font-size:12.5px;position:sticky;left:0;z-index:2}.xw thead th{top:0;left:auto;z-index:3}.xw thead th:first-child{left:0;z-index:4}.xw thead th:nth-child(2){left:34px;z-index:4;border-right:2px solid #aeb6b9}
 .xw td{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 7px;background:#fff;cursor:cell;position:relative;scroll-margin:0}
 .xw td:nth-child(2){position:sticky;left:34px;z-index:1;border-right:2px solid #aeb6b9}
-.xw .hd{background:var(--g)!important;font-weight:700;vertical-align:bottom}.xw .num{text-align:center;font-variant-numeric:tabular-nums}.xw .key,.xw .fx{font-weight:700}.xw .fx{background:#f1f3f2}
+.xw .hd{background:var(--g)!important;font-weight:700;vertical-align:bottom}.xw .new{box-shadow:inset 0 4px 0 #187f48}.xw .new.on{box-shadow:inset 0 0 0 3px #187f48}.xw .num{text-align:center;font-variant-numeric:tabular-nums}.xw .key,.xw .fx{font-weight:700}.xw .fx{background:#f1f3f2}
 .xw .hi,.xw .md,.xw .lo{font-weight:700}.xw .hi{background:var(--red);color:#fff}.xw .md{background:var(--md)}.xw .lo{background:#187f48;color:#fff}
 .xw .ed{text-decoration:underline dotted;text-underline-offset:3px}.xw .nt::after{content:"";position:absolute;top:0;right:0;border:5px solid;border-color:var(--red) var(--red) transparent transparent}
 .xw .dep{box-shadow:inset 0 0 0 2px #1b6ef3}.xw .on{box-shadow:inset 0 0 0 3px #187f48}.xw .lo.on,.xw .hi.on{box-shadow:inset 0 0 0 3px var(--ink)}.xw td:focus-visible{outline-offset:-3px;border-radius:0}
@@ -123,6 +123,7 @@ select,input[type=search]{width:100%;min-height:48px;font:inherit;padding:0 14px
 .xe{background:var(--soft);padding:12px 14px;font-size:16px;margin-bottom:12px}.xe p{margin:0 0 7px}.xe p:last-child{margin:0}.xnote{background:#fdf1cc;border-radius:8px;padding:8px 11px}
 .xo{display:flex;gap:6px;margin:8px 0}.xo button{flex:1;max-width:120px;min-height:44px;border-radius:9px;background:#fff;border:1px solid #aeb6b9;font-weight:700}.xo button[aria-pressed=true]{background:var(--ink);color:#fff}
 .xb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.xb [data-big]{background:#187f48;color:#fff}.xb [data-big]:hover{background:#12643a}
+@media(max-width:520px){.xt button{padding:0 7px;font-size:15.5px}}
 dialog.wide{width:min(1560px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}.big-xl .xb{margin:0}
 
 /* Finestre */

@@ -13,7 +13,7 @@ Nothing to install. You need a browser with WebGL. The app itself is in Italian.
 - **ISO/IEC 27001:** the PDCA cycle, nine animated processes (risk, incidents, vulnerabilities, business continuity, SSDLC, access, suppliers, change, audit) and all 93 Annex A controls.
 - **IEC 62443:** the whole series, with a focus on 4-1 (secure development lifecycle) and 3-3 (zones, conduits and security levels).
 - **CRA and GDPR:** product classes, obligations, deadlines, data protection principles and breach notification.
-- **Risk assessment, two scenarios:** a complete railway system analysis with seven attacks, before and after countermeasures, and a step-by-step guide that builds an assessment from scratch, shows the evidence behind every score, manages the risk register in an Excel-style workbook (four linked sheets, visible formulas, editable scores) and ends with an interactive calculator.
+- **Risk assessment, two scenarios:** a complete railway system analysis with seven attacks, before and after countermeasures, and a step-by-step guide that builds an assessment from scratch, shows the evidence behind every score, manages the risk register in an Excel-style workbook (five linked sheets built up step by step, visible formulas, editable scores) and ends with an interactive calculator.
 - **Study aids:** a plain-language explanation and a practical example for every step, a searchable list of acronyms and a quiz.
 
 ## Use it offline
