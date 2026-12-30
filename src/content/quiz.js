@@ -22,5 +22,6 @@ export const QUIZ = [
   ['risk', 'Il rischio residuo resta sopra la soglia. Che cosa si fa?', ['Si cambia la soglia', 'Si aggiungono misure o lo accetta formalmente chi ne ha l’autorità', 'Lo si toglie dal registro'], 1, 'L’accettazione dev’essere scritta, motivata e riesaminata.'],
   ["risk", "Nel metodo dello scenario “Da zero”, perché per l’impatto si prende il voto più alto e non la media?", ["Perché è più veloce", "Perché un danno gravissimo non deve sparire tra danni lievi", "Perché lo impone la ISO 27005"], 1, "La ISO 27005 non impone una formula: è una scelta del metodo, da motivare e scrivere."],
   ["risk", "Attivi l’MFA sulla VPN. Quale voto si abbassa?", ["La facilità dell’attacco", "L’impatto economico", "La storia degli incidenti"], 0, "L’attacco diventa più difficile, ma se riesce il danno è lo stesso."],
+  ["risk", "Nel registro in Excel, perché ogni contromisura ha una riga propria?", ["Per avere un file più lungo", "Perché ognuna ha un responsabile, una scadenza e uno stato", "Perché lo impone la ISO 27001"], 1, "La norma chiede un piano di trattamento, non un formato. Una riga per misura permette di vedere chi è in ritardo."],
   ["risk", "Quando si decide la soglia di accettazione?", ["Dopo aver visto i punteggi", "Prima di calcolare i rischi", "Durante l’audit"], 1, "Decisa dopo, sarebbe facile adattarla ai risultati."],
 ];

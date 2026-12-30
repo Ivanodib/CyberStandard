@@ -37,6 +37,8 @@ const ui = {
   go: id => { location.hash = id ? '/' + id : '/'; },
   step: i => setStep(i),
   info: (t, h) => { stopAuto(); renderInfo(t, h); },
+  win: (t, h, mount, closed) => { stopAuto(); openDlg(t, h); dlg.classList.add('wide'); mount?.(dlg); if (closed) dlg.addEventListener('close', closed, { once: true }); },
+  calm: REDUCED,
   tip: t => { const e = $('#tip'); e.hidden = !t; e.textContent = t; },
 };
 
@@ -68,7 +70,7 @@ function renderStep() {
   const s = route.steps[step], n = route.steps.length;
   const d = api?.steps?.[step] || s;
   fill(`<p class="cnt">Passo ${step + 1} di ${n}</p><h2>${d.title}</h2>${tell(d.html || '', STORY[route.id]?.[step])}${step === n - 1 ? `<div class="after"><button type="button" class="lk" data-step="-1"><b>Torna alla panoramica</b><span></span></button></div>${next(route)}` : ''}`);
-  (s.mount || d.mount)?.($('#scroll'), api);
+  (s.mount || d.mount)?.($('#scroll'), api, ui);
 }
 function renderInfo(t, h) { fill(`<button type="button" class="back" data-back="1">Torna alla spiegazione</button><h2>${t}</h2>${tell(h, DETAIL[t] || DETAIL[t.split(' · ')[0]])}`); $('#scroll').focus({ preventScroll: true }); }
 
@@ -115,7 +117,7 @@ async function open() {
 
 /* ---------- Finestre: indice, acronimi, quiz ---------- */
 const dlg = $('#dlg');
-function openDlg(title, html) { $('#dlg-in').innerHTML = `<header><h2 id="dlg-t">${title}</h2><button type="button" class="x" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="dbody">${html}</div>`; hidePop(); if (!dlg.open) dlg.showModal(); }
+function openDlg(title, html) { dlg.className = ''; $('#dlg-in').innerHTML = `<header><h2 id="dlg-t">${title}</h2><button type="button" class="x" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="dbody">${html}</div>`; hidePop(); if (!dlg.open) dlg.showModal(); }
 function menu() { openDlg('Indice', `<div class="idx">${WORLDS.map(w => `<section style="--w:${RMAP.get(w).color}">${branch(w).map((r, i) => `<button type="button" data-go="${r.id}" class="${i ? '' : 'h'}">${r.title}${seen[r.id] ? '<span>Vista</span>' : ''}</button>`).join('')}</section>`).join('')}</div>`); }
 function glossary(q = '') {
   openDlg('Acronimi', `<label class="fld" for="g-q">Cerca una sigla o una parola</label><input id="g-q" type="search" autocomplete="off" value="${esc(q)}"><p class="small" id="g-n" role="status"></p><div id="g-l"></div>`);

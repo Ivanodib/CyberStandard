@@ -22,6 +22,7 @@ Plastico 3D interattivo per studiare ISO/IEC 27001, IEC 62443, CRA e GDPR, con d
 | `src/worlds/eu.js` | CRA e GDPR |
 | `src/worlds/risk.js` | Risk assessment ferroviario: scenari e punteggi in `SCEN` |
 | `src/worlds/riskbuild.js` | Scelta dello scenario e risk assessment da zero: scale in `PF` e `IF`, rischi di esempio in `RISKS` |
+| `src/worlds/register.js` | Registro dei rischi in stile Excel: colonne e formule in `SH`, contromisure in `MIS` |
 | `src/content/stories.js` | Spiegazione, esempio ed errore tipico di ogni passo; racconto degli scenari R1-R7 |
 | `src/content/details.js` | Spiegazione ed esempio degli oggetti cliccabili e dei 93 controlli dell'Annex A |
 | `src/content/glossary.js` | Acronimi |
